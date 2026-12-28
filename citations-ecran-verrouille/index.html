@@ -119,6 +119,25 @@ h1{font-size:clamp(29px,8.3vw,36px);line-height:1.1;text-shadow:0 1px 24px rgba(
 .carnet img{width:150px;height:auto;margin-left:-16px}
 .dedans-bas{border-top:1px solid var(--trait)}
 
+/* Note et avis */
+.etoiles{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:15.5px;line-height:1.3;text-shadow:0 1px 14px rgba(20,12,4,.6)}
+.etoiles b{font-weight:650}
+.et{font-size:18px;letter-spacing:1.5px;line-height:1;background:linear-gradient(90deg,#F2CE84 93%,rgba(255,255,255,.4) 93%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.avis{padding-top:72px;padding-bottom:72px;border-top:1px solid var(--trait)}
+.avis blockquote{padding:26px 0;border-bottom:1px solid var(--trait);font:500 23px/1.34 var(--serif);color:var(--encre);text-wrap:pretty}
+.avis .un{padding:30px 0 34px;font-size:clamp(32px,8.800vw,46px);line-height:1.16;letter-spacing:-.012em}
+.avis cite{display:block;margin-top:14px;font:600 16px/1.4 var(--sys);letter-spacing:0;color:var(--or)}
+.avis .source{margin-top:20px;font-size:15px;color:var(--doux)}
+
+/* Mouvement : uniquement avec JavaScript, jamais si l'appareil demande moins d'animations */
+.mot{opacity:var(--o,1)}
+.anime .leve{opacity:0;transform:translateY(34px)}
+.anime .leve.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.anime .carte{--z:0px}
+.anime .carte img{inset:0 auto 0 -12%;width:124%;max-width:none;transform:translate3d(var(--z),0,0)}
+.anime .coupe .tel{transform:translate3d(0,var(--y,0px),0)}
+.anime .fin>img{transform:scale(var(--s,1));transform-origin:50% 40%}
+
 /* Installer le widget */
 .pose{background:var(--sable);padding-top:72px}
 .pose ol{list-style:none;counter-reset:e;margin-top:26px}
@@ -170,11 +189,11 @@ footer{padding-bottom:0}
 .ouverture{height:auto;min-height:0;max-height:none}
 .fonds img{object-position:50% 12%}
 .fonds::after{background:linear-gradient(90deg,rgba(24,16,8,.72),rgba(24,16,8,.62) 48%,rgba(24,16,8,.2))}
-.scene-hero{display:grid;grid-template-columns:1.250fr 1fr;grid-template-rows:auto 1fr auto auto 1fr;column-gap:56px;height:min(100vh,860px);min-height:660px;text-align:left;justify-items:start}
+.scene-hero{display:grid;grid-template-columns:1.250fr 1fr;grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:56px;height:min(100vh,860px);min-height:660px;text-align:left;justify-items:start}
 .marque{grid-column:1;padding:28px 0;font-size:22px}
 h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
-.ouverture .boutons{display:flex;grid-column:1;grid-row:4;margin-top:34px}
-.vivant{grid-column:2;grid-row:1/6;justify-self:center;width:340px;margin-top:70px}
+.ouverture .boutons{display:flex;grid-column:1;grid-row:5;margin-top:34px}
+.vivant{grid-column:2;grid-row:1/7;justify-self:center;width:340px;margin-top:70px}
 .surandroid{display:none!important}
 .heures{left:auto;right:max(var(--marge),calc(50vw - 520px));width:400px;padding-bottom:18px;background:none}
 .ouverture::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,rgba(18,11,5,.9))}
@@ -191,6 +210,10 @@ h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
 .carnet{grid-template-columns:190px minmax(0,34em);gap:36px;justify-content:center}
 .carnet img{width:200px;margin:0;grid-row:1/3}.carnet .phrase{font-size:30px;align-self:end}.carnet .notif{grid-column:2;align-self:start}
 .pose .coupe{order:-1}
+.etoiles{grid-column:1;grid-row:4;margin-top:22px;font-size:18px}.et{font-size:21px}
+.avis{padding-top:110px;padding-bottom:110px}
+.avis .lot{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}.avis .un{grid-column:1/-1;font-size:54px;max-width:19em;border-bottom:0}
+.avis blockquote:not(.un){border-top:1px solid var(--trait);border-bottom:0}
 .pose .texte{padding-bottom:90px}
 .questions{max-width:860px;padding-bottom:110px}
 .questions .tete img{width:170px}
@@ -210,6 +233,7 @@ h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
 <div class="scene-hero large">
 <div class="marque"><img src="logo.webp" alt="" width="34" height="34">Parenthèse</div>
 <h1>Des citations et affirmations, directement sur ton écran verrouillé</h1>
+<p class="etoiles"><span class="et" aria-hidden="true">★★★★★</span><span><b>4,7 sur 5</b> sur l’App Store</span></p>
 <div class="boutons">
 <a href="https://apps.apple.com/fr/app/id6761851376" data-store="app_store">Télécharger sur iPhone</a>
 <a href="https://play.google.com/store/apps/details?id=com.parenthese.app" data-store="google_play">Télécharger sur Android</a>
@@ -233,7 +257,6 @@ h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
 <p class="grand">Tu regardes l’heure, ta citation est là.</p>
 <p>Tu choisis les sujets qui comptent pour toi, et Parenthèse te montre des citations qui vont avec. Il y en a des milliers, en français : des affirmations positives, des citations de motivation, et des auteurs comme Marc Aurèle, Sénèque, Épictète, Nietzsche, Rumi ou Confucius.</p>
 <p>Sur iPhone, un widget affiche ta citation sur l’écran verrouillé et sur l’écran d’accueil. Sur Android, le widget se place sur l’écran d’accueil.</p>
-<p class="note"><strong>Notée 4,7 sur 5</strong> sur l’App Store (225 notes, décembre 2026).</p>
 </div>
 </section>
 
@@ -269,6 +292,17 @@ h1{grid-column:1;grid-row:3;font-size:clamp(40px,5vw,64px);line-height:1.080}
 <div><p class="phrase">Garde celles que tu aimes dans tes favoris, et écris les tiennes.</p>
 </div><p class="notif">Tu peux aussi recevoir de 1 à 10 citations par jour en notification, entre les heures que tu choisis.</p>
 </div></div>
+</section>
+
+<section class="avis large">
+<h2>Ce qu’on en dit sur l’App Store</h2>
+<div class="lot">
+<blockquote class="un">« J’étais dans une période difficile […] et les citations m’ont permis d’aller mieux, merci beaucoup »<cite>Laura.680</cite></blockquote>
+<blockquote>« Merci pour ces belles citations qui invitent à la réflexion. Chaque jour, on attend la suivante avec impatience ! »<cite>Ricolinho</cite></blockquote>
+<blockquote>« Recevoir une citation motivante chaque jour est un vrai boost pour bien commencer la journée. »<cite>Aline-01</cite></blockquote>
+<blockquote>« Bonne application pour faire du développement personnel quotidien sans y penser »<cite>Ramzibnk</cite></blockquote>
+</div>
+<p class="source">4,7 sur 5, 225 notes. Extraits d’avis publiés sur l’App Store en 2026.</p>
 </section>
 
 <section class="pose">
@@ -334,6 +368,22 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){barre.c
 var p=document.querySelector('.piste'),f=q('.fleches button');
 function pas(d){p.scrollBy({left:d*p.querySelector('.carte').offsetWidth,behavior:calme?'auto':'smooth'})}
 f[0].onclick=function(){pas(-1)};f[1].onclick=function(){pas(1)};
+// Mouvement au défilement : la phrase s'allume mot à mot, les blocs montent, les photos glissent.
+if(!calme&&'IntersectionObserver' in window){
+document.documentElement.classList.add('anime');
+var g=document.querySelector('.grand'),cartes=q('.carte'),tels=q('.coupe .tel'),fin=document.querySelector('.fin'),att=0;
+g.innerHTML=g.textContent.split(' ').map(function(m){return '<span class="mot">'+m+'</span>'}).join(' ');
+var mots=q('.mot'),lim=function(x){return x<0?0:x>1?1:x};
+var maj=function(){att=0;var H=innerHeight,a=g.getBoundingClientRect(),k=lim((H*.86-a.top)/(H*.46))*(mots.length+1);
+mots.forEach(function(e,n){e.style.setProperty('--o',(.16+.84*lim(k-n)).toFixed(3))});
+tels.forEach(function(e){var b=e.parentNode.getBoundingClientRect();if(b.top<H&&b.bottom>0)e.style.setProperty('--y',(90*(1-lim((H-b.top)/(H*.75)))).toFixed(1)+'px')});
+var c=fin.getBoundingClientRect();if(c.top<H)fin.style.setProperty('--s',(1.16-.16*lim((H-c.top)/c.height)).toFixed(4));
+cartes.forEach(function(e){var b=e.getBoundingClientRect();if(b.right>0&&b.left<innerWidth)e.style.setProperty('--z',(-b.left/innerWidth*b.width*.1).toFixed(1)+'px')})};
+var dem=function(){if(!att)att=requestAnimationFrame(maj)};
+addEventListener('scroll',dem,{passive:true});addEventListener('resize',dem);p.addEventListener('scroll',dem,{passive:true});maj();
+var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+q('.intro p:not(.grand),.sujets .tete>*,.dedans .texte>*,.carnet>*,.avis h2,.avis blockquote,.pose h2,.pose li,.questions .tete>*,.questions details,.fin blockquote,.fin .large>div').forEach(function(e){e.classList.add('leve');o.observe(e)});
+}
 p.addEventListener('scroll',function(){f[0].disabled=p.scrollLeft<8;f[1].disabled=p.scrollLeft>p.scrollWidth-p.clientWidth-8},{passive:true});
 })();
 </script>
