@@ -40,7 +40,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.piste:focus-visible{
 /* Ouverture : une journée sur l'écran verrouillé */
 .ouverture{position:relative;isolation:isolate;overflow:hidden;background:var(--encre);color:#fff;height:calc(100svh - 70px - env(safe-area-inset-bottom));min-height:560px;max-height:900px}
 .fonds,.fonds img{position:absolute;inset:0;width:100%;height:100%}
-.fonds img,.ecran>img{object-fit:cover;opacity:0;transition:opacity 1s ease}
+.fonds img,.ecran>img{object-fit:cover;opacity:0;transition:opacity .45s ease}
 .fonds img.on,.ecran>img.on{opacity:1}
 .fonds{z-index:-1}
 .fonds::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(24,16,8,.66),rgba(24,16,8,.5) 45%,rgba(24,16,8,.3))}
@@ -58,8 +58,8 @@ h1{font-size:clamp(29px,8.3vw,36px);line-height:1.1;text-shadow:0 1px 24px rgba(
 .ilot{position:absolute;z-index:2;top:3.4cqw;left:50%;width:28cqw;height:8.200cqw;margin-left:-14cqw;border-radius:9cqw;background:#000}
 .reseau{position:absolute;z-index:2;top:5.200cqw;right:7cqw;width:20cqw}
 .reseau svg{display:block;width:100%}
-.moment{position:absolute;z-index:2;inset:0;padding:17cqw 7.500cqw 0;text-align:center;font-family:var(--sys);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-.moment.on{opacity:1;visibility:visible;transition:opacity .6s .35s,visibility 0s .35s}
+.moment{position:absolute;z-index:2;inset:0;padding:17cqw 7.500cqw 0;text-align:center;font-family:var(--sys);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.moment.on{opacity:1;visibility:visible;transition:opacity .25s .15s,visibility 0s .15s}
 .moment .jour{font-size:5.800cqw;font-weight:500;line-height:1.2}
 .moment .heure{font-size:27cqw;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .moment .cit{display:block;width:74%;margin-top:4cqw;text-align:left;font-size:max(5.400cqw,14px);line-height:1.24;font-weight:650;text-wrap:pretty}
@@ -326,7 +326,7 @@ function charge(n){[fonds[n],ecrans[n]].forEach(function(m){if(m.dataset.src){m.
 function va(n){i=n;charge(n).then(function(){if(i!==n)return;[fonds,ecrans,moments].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===n)})});b.forEach(function(e,k){e.setAttribute('aria-pressed',k===n)});if(t)charge((n+1)%4)})}
 b.forEach(function(e,k){e.addEventListener('click',function(){clearInterval(t);t=0;va(k)})});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vu=e[0].isIntersecting}).observe(hero);
-if(!calme)addEventListener('load',function(){charge(1);t=setInterval(function(){if(vu&&!document.hidden)va((i+1)%4)},4200)});
+if(!calme)addEventListener('load',function(){charge(1);t=setInterval(function(){if(vu&&!document.hidden)va((i+1)%4)},2200)});
 // La barre du bas s'efface quand les boutons de fin sont à l'écran.
 var barre=document.querySelector('.barre');
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){barre.classList.toggle('cachee',e[0].isIntersecting)},{threshold:.9}).observe(document.querySelector('.fin .boutons'));
